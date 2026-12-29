@@ -66,18 +66,12 @@ const weatherNavigatorScreenshots = [
 
 // Screenshots for OptiSense app
 const optisenseScreenshots = [
-  { src: '/assets/optisense-screenshots/Welcome page.PNG', alt: 'Welcome' },
-  { src: '/assets/optisense-screenshots/Landing page.PNG', alt: 'Landing Page' },
-  { src: '/assets/optisense-screenshots/AI Coach.PNG', alt: 'AI Coach' },
-  { src: '/assets/optisense-screenshots/AI Expert.PNG', alt: 'AI Expert' },
-  { src: '/assets/optisense-screenshots/Forecast.PNG', alt: 'Forecast' },
-  { src: '/assets/optisense-screenshots/Overall Body.PNG', alt: 'Overall Body' },
-  { src: '/assets/optisense-screenshots/Nutrition Insights.PNG', alt: 'Nutrition Insights' },
-  { src: '/assets/optisense-screenshots/Call-2-action.PNG', alt: 'Call to Action' },
-  { src: '/assets/optisense-screenshots/Call-2-action_sleep.PNG', alt: 'Sleep Call to Action' },
-  { src: '/assets/optisense-screenshots/Social 1.PNG', alt: 'Social' },
-  { src: '/assets/optisense-screenshots/Social 2.PNG', alt: 'Social (continued)' },
-  { src: '/assets/optisense-screenshots/Settings.PNG', alt: 'Settings' },
+  { src: '/assets/optisense-screenshots/01-intelligence-dashboard.jpg', alt: 'OptiSense dashboard with sample physiological and metabolic data' },
+  { src: '/assets/optisense-screenshots/02-glucose-patterns.jpg', alt: 'Example glucose response after breakfast with walking markers' },
+  { src: '/assets/optisense-screenshots/03-meal-response.jpg', alt: 'Two example breakfast glucose curves and recorded walking periods' },
+  { src: '/assets/optisense-screenshots/04-nutrition-insights.jpg', alt: 'Meal Insights showing estimated glycaemic load and index for four sample meals' },
+  { src: '/assets/optisense-screenshots/05-nutrition-goals.jpg', alt: 'Nutrition dashboard with example energy, protein, carbohydrate and fat goals' },
+  { src: '/assets/optisense-screenshots/06-physiological-metrics.jpg', alt: 'Physiological trends showing an example resting heart rate chart' }
 ]
 
 // Screenshots for Safety Signage Audit trial page
@@ -301,10 +295,12 @@ export default function AppDetailPage() {
   const app = allApps.find(a => a.id === appId)
   const carouselRef = useRef()
   const advisorCarouselRef = useRef()
+  const [openFaq, setOpenFaq] = useState(null)
 
   // Scroll to top when page loads
   useEffect(() => {
     window.scrollTo(0, 0)
+    setOpenFaq(null)
   }, [appId])
 
   // Ensure carousel starts at first slide on mount
@@ -337,7 +333,6 @@ export default function AppDetailPage() {
   }
 
   const sections = parseDescriptionSections(app.fullDescription)
-  const [openFaq, setOpenFaq] = useState(null)
 
   return (
     <div className="detail-page">
@@ -489,7 +484,7 @@ export default function AppDetailPage() {
         </motion.div>
       )}
 
-      {/* Video Player for work apps */}
+      {/* Optional product video */}
       {app.videoUrl && (
         <div className="container">
           <motion.div
@@ -498,21 +493,26 @@ export default function AppDetailPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
           >
-            <h2 className="detail-page__screenshots-title">Demo</h2>
+            <h2 className="detail-page__screenshots-title">{app.videoTitle || 'Demo'}</h2>
             <video
               controls
               preload="metadata"
-              poster={app.icon}
-              className="detail-page__video-player"
+              poster={app.videoPoster || app.icon}
+              playsInline
+              aria-label={app.videoTitle || `${app.name} demo`}
+              aria-describedby={app.videoDescription ? `${app.id}-video-description` : undefined}
+              className={`detail-page__video-player${app.portraitVideo ? ' detail-page__video-player--portrait' : ''}`}
             >
               <source src={app.videoUrl} type="video/mp4" />
+              {app.videoCaptions && <track kind="captions" src={app.videoCaptions} srcLang="en" label="English" />}
             </video>
+            {app.videoDescription && <p id={`${app.id}-video-description`} className="detail-page__media-note">{app.videoDescription}</p>}
           </motion.div>
         </div>
       )}
 
       {/* Screenshots Carousel */}
-      {!app.videoUrl && getScreenshotsForApp(app.id) && (
+      {(!app.videoUrl || app.showScreenshotsWithVideo) && getScreenshotsForApp(app.id) && (
         <div className="container">
           <motion.div
             className="detail-page__screenshots"
@@ -521,6 +521,7 @@ export default function AppDetailPage() {
             transition={{ delay: 0.2, duration: 0.5 }}
           >
             <h2 className="detail-page__screenshots-title">Screenshots</h2>
+            {app.screenshotsDescription && <p className="detail-page__media-note">{app.screenshotsDescription}</p>}
             <div className="carousel-wrapper">
               <ResponsiveContainer
                 carouselRef={carouselRef}
@@ -529,7 +530,7 @@ export default function AppDetailPage() {
                     ref={carouselRef}
                     data={getScreenshotsForApp(app.id)}
                     carouselWidth={parentWidth}
-                    slideWidth={280}
+                    slideWidth={app.id === 'optisense' ? Math.min(280, parentWidth - 20) : 280}
                     slideComponent={ScreenshotSlide}
                     maxVisibleSlide={5}
                     currentVisibleSlide={5}
@@ -540,12 +541,12 @@ export default function AppDetailPage() {
               />
             </div>
             <div className="carousel-nav">
-              <button onClick={() => carouselRef.current?.goBack()}>
+              <button onClick={() => carouselRef.current?.goBack()} aria-label="Previous screenshot">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                   <path d="M12 15L7 10L12 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </button>
-              <button onClick={() => carouselRef.current?.goNext()}>
+              <button onClick={() => carouselRef.current?.goNext()} aria-label="Next screenshot">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                   <path d="M8 5L13 10L8 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
@@ -657,6 +658,8 @@ export default function AppDetailPage() {
               <div key={i} className={`detail-page__faq-item${openFaq === i ? ' detail-page__faq-item--open' : ''}`}>
                 <button
                   className="detail-page__faq-question"
+                  aria-expanded={openFaq === i}
+                  aria-controls={`${app.id}-faq-${i}`}
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                 >
                   <span>{item.question}</span>
@@ -664,7 +667,7 @@ export default function AppDetailPage() {
                     <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </button>
-                <div className="detail-page__faq-answer">
+                <div id={`${app.id}-faq-${i}`} aria-hidden={openFaq !== i} className="detail-page__faq-answer">
                   <p>{item.answer}</p>
                 </div>
               </div>
