@@ -78,70 +78,57 @@ Payment is charged to your Apple ID account. Subscriptions automatically renew u
   {
     id: 'optisense',
     name: 'OptiSense',
-    tagline: 'AI health and recovery coach.',
-    description: 'Your personal AI-powered health coach using Apple HealthKit. Generates a daily Readiness and Stress Score, includes AI Food Scanner for nutrition tracking, and Chat with an AI coach supported by 6 specialists. Compete with friends and family for streaks and rewards. Health data stays on device.',
-    fullDescription: `OptiSense is your personal AI-powered health and recovery coach. Using data from Apple Watch and HealthKit, OptiSense calculates your daily Readiness Score—a comprehensive measure of how prepared your body is for exercise, stress, and peak performance.
+    tagline: 'Your Personal Metabolic Intelligence.',
+    description: "OptiSense brings together physiological insights, glucose patterns, nutrition and exercise, helping you explore the connections between your body's responses and everyday choices. Discover. Act. Enhance.",
+    fullDescription: `Your body tells a story every day. Understanding that story requires more than looking at individual health metrics.
 
-DAILY READINESS SCORE
-Wake up knowing exactly how your body feels. Our intelligent algorithm analyzes your sleep, heart rate variability (HRV), resting heart rate, and activity levels to deliver a personalized readiness score from 0-100. Know when to push hard and when to recover.
+OptiSense goes beyond conventional health data tracking, bringing together physiological and metabolic information to help you explore what is happening in your body and what may be influencing it.
 
-AI FOOD SCANNER (Premium)
-Simply photograph your meals and let our AI instantly analyze calories, protein, carbs, and fats. No more tedious manual logging—just snap and track. The easiest way to stay on top of your nutrition goals.
+PHYSIOLOGICAL INTELLIGENCE
+Explore the patterns in your body's available health and activity information.
+• Review sleep, heart rate and heart rate variability (HRV).
+• Explore daily activity and workout patterns.
+• See contributing metrics and changes over time using available Apple Health information.
 
-6 SPECIALIST AI COACHES
-Get expert guidance from our team of AI specialists:
-• Recovery Specialist – Optimize rest and prevent injuries
-• Nutrition Expert – Master meal timing and hydration
-• Sleep Scientist – Improve sleep quality
-• Mental Wellness Coach – Manage stress and build resilience
-• Exercise Physiologist – Plan effective workouts
-• General Health Coach – Holistic wellness advice
+METABOLIC INTELLIGENCE
+Explore your glucose patterns in the context of meals, nutrition and physical activity.
+• Review available glucose readings and trends alongside recorded meals and workouts.
+• Explore meal and nutrition information, including carbohydrate estimates.
+• Compare recorded meal responses where sufficient data is available, including when workouts took place.
 
-Ask questions in natural language and receive personalized, context-aware coaching based on YOUR health data.
+CONNECTING THE DOTS
+The value lies in viewing information together. OptiSense helps you explore how recorded food choices and physical activity relate to your observed glucose patterns, while keeping physiological information in view. These observations can provide context for everyday decisions, but do not establish cause and effect.
 
-COMPREHENSIVE HEALTH TRACKING
-• Sleep duration and quality analysis
-• Heart Rate Variability (HRV) trends
-• Resting heart rate monitoring
-• Active energy and workout tracking
-• Stress and mental recovery scores
-• Body composition metrics
-• Hydration and nutrition logging
+NUTRITION AND AI INSIGHTS
+Use meal logging and AI-assisted food analysis to estimate nutritional information and add context to your daily patterns. Explore estimated glycaemic index (GI) and glycaemic load (GL) where available. Estimates are not measurements and may be incomplete or inaccurate. AI-assisted insights are designed for general wellbeing education, not medical advice.
 
-SOCIAL & CHALLENGES
-Connect with friends and stay motivated together:
-• Create wellness challenges (readiness, sleep, activity, mindfulness)
-• Compete on leaderboards
-• Share achievements and milestones
-• React to friend activities
-• Build accountability partnerships
+YOUR WELLBEING JOURNEY
+Discover. Act. Enhance.
 
-GAMIFICATION & HABITS
-• Achievement badges (Common to Legendary)
-• Multiple streak types (sleep, recovery, workouts, meditation)
-• Personal best tracking
-• Progress milestones
-
-PERSONALIZED TRAINING PLANS
-AI-generated workout programs adapted to your:
-• Current readiness level
-• Fitness goals (endurance, strength, weight loss, race prep)
-• Recovery status
-• Training history
-
-PRIVACY-FIRST DESIGN
-Your health data stays on YOUR device. We only send anonymized summaries to our AI—never raw health data. You control what you share with friends. No hidden tracking.
-
-SUBSCRIPTION OPTIONS
-• Free: Basic readiness score, 5 AI queries/day, friend features
-• Premium ($4.99/mo): Full insights, AI food scanner (10/day), 50 AI queries, training plans
-• Elite ($9.99/mo): Unlimited everything, priority support, early access to new features
-
-A fraction of the cost of competitors with MORE features and no expensive hardware required.
-
-Download OptiSense today and start your journey to optimized health and peak performance!`,
+IMPORTANT INFORMATION
+OptiSense is designed for general wellbeing and informational purposes. It is not a diagnostic or treatment tool and is not a substitute for medical advice. Do not use its insights to make medication or treatment decisions. Data and features depend on the available sources, permissions, records and app version. Glucose readings must come from a compatible data source; OptiSense does not measure glucose itself.`,
     icon: '/assets/optisense-icon.png',
-    appStoreUrl: 'https://apps.apple.com/au/app/optisense/id6757113295'
+    appStoreUrl: 'https://apps.apple.com/au/app/optisense/id6757113295',
+    videoUrl: '/assets/optisense-demo.mp4',
+    videoPoster: '/assets/optisense-demo-poster.jpg',
+    videoTitle: 'Explore OptiSense in action',
+    videoDescription: 'Illustrative examples show estimated meal nutrients, glucose patterns and recorded walks on separate mornings. The meals and activity timing differ; the comparison does not establish the effect of either on glucose.',
+    portraitVideo: true,
+    showScreenshotsWithVideo: true,
+    screenshotsDescription: 'App Store gallery captures from versions 3.2.2–3.2.4, displaying example data. Actual screens and available readings may vary.',
+    howItWorks: [
+      { step: 1, title: 'Discover', description: 'Explore patterns in the available physiological, glucose, nutrition and activity information.' },
+      { step: 2, title: 'Act', description: 'Use those observations as context for informed everyday choices.' },
+      { step: 3, title: 'Enhance', description: 'Review your patterns over time and build a better understanding of your wellbeing.' }
+    ],
+    faq: [
+      { question: 'What is Physiological Intelligence?', answer: 'A way to explore available patterns in your physiological and activity information, such as sleep, heart rate and HRV.' },
+      { question: 'What is Metabolic Intelligence?', answer: 'A way to explore available glucose information alongside recorded meals, nutrition and physical activity. Observed relationships do not prove causation.' },
+      { question: 'Does OptiSense measure glucose?', answer: 'No. Glucose information depends on compatible data shared with Apple Health and the available readings. OptiSense itself does not measure glucose.' },
+      { question: 'Can I use OptiSense without glucose readings?', answer: 'Yes. You can explore physiological information and track nutrition and activity using available records. Glucose-specific views require compatible readings or labelled sample data.' },
+      { question: 'Are nutrition and glycaemic estimates exact?', answer: 'No. They are estimates based on the information available, including portions and ingredients. They do not predict your individual glucose response.' },
+      { question: 'Is OptiSense a medical tool?', answer: 'OptiSense is for general wellbeing and informational use. It does not diagnose or treat conditions and is not a substitute for qualified medical advice.' }
+    ]
   },
   {
     id: 'forava',
